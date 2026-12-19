@@ -26,6 +26,20 @@ jobs:
 
       - run: cargo clippy --all-targets --all-features -- -D warnings
 
+  # The compile-fail tests compare rustc's error messages word for word with the .stderr files,
+  # and new Rust releases sometimes reword them. So they use a fixed Rust version.
+  # To move to a newer version: change it here, run `TRYBUILD=overwrite cargo test` in
+  # compatibility-tests/compile-fail with that version, check that the errors are the same ones, and commit the .stderr files.
+  compile-fail:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.100.1"
+
       - run: cd compatibility-tests/compile-fail && cargo test
 
   secondary:
