@@ -1,35 +1,50 @@
 error[E0502]: cannot borrow `c` as mutable because it is also borrowed as immutable
   --> tests/ui/thindom.rs:10:9
    |
- 9 |     for _ in c.root_children() {
-   |              -----------------
-   |              |
-   |              immutable borrow occurs here
-   |              immutable borrow later used here
-10 |         c.append_root_child(alpha);
-   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+ 9 |       for _ in c.root_children() {
+   |       -        -----------------
+   |       |        |
+   |       |        immutable borrow occurs here
+   |  _____|        immutable borrow later used here
+   | |
+10 | |         c.append_root_child(alpha);
+   | |         ^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+11 | |     }
+   | |_____- this for loop borrows `c` immutably, preventing mutation within its body
+   |
+   = help: consider using an index-based loop instead, or collecting modifications into a separate collection
 
 error[E0502]: cannot borrow `c` as mutable because it is also borrowed as immutable
   --> tests/ui/thindom.rs:22:9
    |
-21 |     for _ in c.element_children(alpha) {
-   |              -------------------------
-   |              |
-   |              immutable borrow occurs here
-   |              immutable borrow later used here
-22 |         c.append_element_child(alpha, beta);
-   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+21 |       for _ in c.element_children(alpha) {
+   |       -        -------------------------
+   |       |        |
+   |       |        immutable borrow occurs here
+   |  _____|        immutable borrow later used here
+   | |
+22 | |         c.append_element_child(alpha, beta);
+   | |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+23 | |     }
+   | |_____- this for loop borrows `c` immutably, preventing mutation within its body
+   |
+   = help: consider using an index-based loop instead, or collecting modifications into a separate collection
 
 error[E0502]: cannot borrow `c` as mutable because it is also borrowed as immutable
   --> tests/ui/thindom.rs:34:9
    |
-33 |     for _ in c.element_preceding_siblings(alpha) {
-   |              -----------------------------------
-   |              |
-   |              immutable borrow occurs here
-   |              immutable borrow later used here
-34 |         c.append_element_child(alpha, beta);
-   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+33 |       for _ in c.element_preceding_siblings(alpha) {
+   |       -        -----------------------------------
+   |       |        |
+   |       |        immutable borrow occurs here
+   |  _____|        immutable borrow later used here
+   | |
+34 | |         c.append_element_child(alpha, beta);
+   | |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+35 | |     }
+   | |_____- this for loop borrows `c` immutably, preventing mutation within its body
+   |
+   = help: consider using an index-based loop instead, or collecting modifications into a separate collection
 
 error[E0597]: `s` does not live long enough
   --> tests/ui/thindom.rs:44:9
