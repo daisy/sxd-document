@@ -12,8 +12,8 @@ An XML library in Rust, modified to add a `no-unsafe` feature flag that avoids u
 [Doc]: https://docs.rs/sxd-document-no-unsafe
 [Doc Logo]: https://docs.rs/sxd-document-no-unsafe/badge.svg
 
-[CI]: https://github.com/nsoiffer/sxd-document-no-unsafe/actions?query=branch%3Amaster
-[CI Logo]: https://github.com/nsoiffer/sxd-document-no-unsafe/workflows/Continuous%20integration/badge.svg
+[CI]: https://github.com/daisy/sxd-document/actions/workflows/ci.yml?query=branch%3Amaster
+[CI Logo]: https://github.com/daisy/sxd-document/actions/workflows/ci.yml/badge.svg?branch=master
 
 ## Overview
 
@@ -24,7 +24,7 @@ The project is currently broken into two crates:
 
 There are also scattered utilities for playing around at the command line.
 
-[sxd-xpath]: https://github.com/nsoiffer/sxd-xpath-no-unsafe/
+[sxd-xpath]: https://github.com/daisy/sxd-xpath/
 
 ## Goals
 
@@ -42,7 +42,7 @@ I have _not_ updated the documentation.
 
 ## Contributing
 
-1. Fork it (<https://github.com/nsoiffer/sxd-document-no-unsafe/fork>)
+1. Fork it (<https://github.com/daisy/sxd-document/fork>)
 2. Create your feature branch (`git checkout -b my-new-feature`)
 3. Add a failing test.
 4. Add code to pass the test.

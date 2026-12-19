@@ -8,8 +8,8 @@ description = "A Rust XML DOM library with an optional no-unsafe feature"
 readme = "README.md"
 keywords = ["xml"]
 
-repository = "https://github.com/nsoiffer/sxd-document"
-documentation = "https://docs.rs/sxd-document"
+repository = "https://github.com/daisy/sxd-document"
+documentation = "https://docs.rs/sxd-document-no-unsafe"
 
 license = "MIT"
 
